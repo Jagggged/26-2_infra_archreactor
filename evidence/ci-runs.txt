@@ -1,11 +1,10 @@
 # GitHub Actions Monorepo CI Verification (`main` branch)
-# Workflow URL: https://github.com/Jagggged/26-2_infra_archreactor/actions/workflows/ci.yml
 
-- Integrated 5-Job Pipeline (`.github/workflows/ci.yml` on `push`/`pull_request [main]`, `workflow_dispatch`):
-  - `infra-sec` (ubuntu-24.04): `bash -n scripts/*.sh`, `terraform fmt -check`, `terraform validate`, `conftest test --parser hcl2` (20 passed), `gitleaks git/dir` (0 leaks), `aquasec/trivy:0.76.2 config` (0 misconfigurations)
-  - `fe-ci` (`app/FE`): `npm ci`, `npm test` (138 passed), `VITE_API_URL="" npm run build`
-  - `be-ci` (`app/BE` + `postgres:16-alpine` + `redis:7-alpine` + `app/CORE`): `pytest -q`, `Dockerfile.prod` build
-  - `core-ci` (`app/CORE`): `check-contract.py`, `pytest -q`, `Dockerfile.server` build, non-root `--read-only --cap-drop ALL` gRPC smoke test
-  - `tutor-ci` (`app/TUTOR`): `check-contract.py`, `pytest -q`, `Dockerfile` build
+- Verified Run (`#4`, commit `46fbb48`, total duration `2m 2s`): `success` — https://github.com/Jagggged/26-2_infra_archreactor/actions/runs/48324186167
+  - `infra-sec` (`28s`): `bash -n scripts/*.sh`, `terraform fmt -check`, `terraform validate`, `conftest test --parser hcl2` (20 passed), `gitleaks git/dir` (0 leaks), `aquasec/trivy:0.76.2 config` (0 misconfigurations) — https://github.com/Jagggged/26-2_infra_archreactor/actions/runs/48324186167/job/148374654825
+  - `fe-ci` (`46s`): `npm ci`, `npm test` (138 passed), `VITE_API_URL="" npm run build` — https://github.com/Jagggged/26-2_infra_archreactor/actions/runs/48324186167/job/148374655415
+  - `be-ci` (`1m 59s`): `pytest -q` (`postgres:16-alpine`, `redis:7-alpine`, `app/CORE`), `Dockerfile.prod` build — https://github.com/Jagggged/26-2_infra_archreactor/actions/runs/48324186167/job/148374655485
+  - `core-ci` (`27s`): `check-contract.py`, `pytest -q`, `Dockerfile.server` build, non-root `--read-only --cap-drop ALL` gRPC smoke test — https://github.com/Jagggged/26-2_infra_archreactor/actions/runs/48324186167/job/148374655527
+  - `tutor-ci` (`27s`): `check-contract.py`, `pytest -q`, `Dockerfile` build — https://github.com/Jagggged/26-2_infra_archreactor/actions/runs/48324186167/job/148374655757
 
-- Verification Status: All 5 jobs passed (`success`) during `main` CI integration runs; refreshed run URL and screenshot will be synchronized on clean final commits to `main`.
+- Note: This CI evidence (`screenshot-ci.png` and job links above) records commit `46fbb48`, and the follow-up documentation commit triggers the same 5-job workflow on `HEAD`.
