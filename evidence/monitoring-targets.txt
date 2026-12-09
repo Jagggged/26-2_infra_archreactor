@@ -1,0 +1,12 @@
+# Prometheus Active Targets & Grafana Verification (2026-12-09 18:01:54 KST)
+
+- Target: job=nginx node=lb-fe instance=nginx-exporter:9113 health=up
+- Target: job=node node=lb-fe instance=<LB_IP>:9100 health=up
+- Target: job=node node=app-01 instance=<APP01_IP>:9100 health=up
+- Target: job=node node=app-02 instance=<APP02_IP>:9100 health=up
+- Target: job=node node=data-01 instance=<DATA_IP>:9100 health=up
+- Target: job=prometheus node=lb-fe instance=localhost:9090 health=up
+- Grafana Health: {"database":"ok","version":"11.3.0","commit":"d9455ff7db73b694db7d412e49a68bec767f2b5a"}
+- Prometheus UI: http://<LB_IP>:9090
+- Grafana UI: http://<LB_IP>:3000
+- lb-fe memory: 609 MiB used / 1357 MiB available (total 1967 MiB)

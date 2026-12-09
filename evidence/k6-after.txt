@@ -1,0 +1,203 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /Users/gyunj/GitJG/ArchReactor/26-2_infra_archreactor/tests/k6-load.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 25 max VUs, 1m15s max duration (incl. graceful stop):
+              * default: Up to 25 looping VUs for 45s over 3 stages (gracefulRampDown: 30s, gracefulStop: 30s)
+
+
+running (0m01.0s), 03/25 VUs, 0 complete and 0 interrupted iterations
+default   [   2% ] 03/25 VUs  01.0s/45.0s
+
+running (0m02.0s), 05/25 VUs, 11 complete and 0 interrupted iterations
+default   [   4% ] 05/25 VUs  02.0s/45.0s
+
+running (0m03.0s), 08/25 VUs, 32 complete and 0 interrupted iterations
+default   [   7% ] 08/25 VUs  03.0s/45.0s
+
+running (0m04.0s), 10/25 VUs, 62 complete and 0 interrupted iterations
+default   [   9% ] 10/25 VUs  04.0s/45.0s
+
+running (0m05.0s), 12/25 VUs, 98 complete and 0 interrupted iterations
+default   [  11% ] 12/25 VUs  05.0s/45.0s
+
+running (0m06.0s), 15/25 VUs, 132 complete and 0 interrupted iterations
+default   [  13% ] 15/25 VUs  06.0s/45.0s
+
+running (0m07.0s), 17/25 VUs, 186 complete and 0 interrupted iterations
+default   [  16% ] 17/25 VUs  07.0s/45.0s
+
+running (0m08.0s), 20/25 VUs, 241 complete and 0 interrupted iterations
+default   [  18% ] 20/25 VUs  08.0s/45.0s
+
+running (0m09.0s), 22/25 VUs, 300 complete and 0 interrupted iterations
+default   [  20% ] 22/25 VUs  09.0s/45.0s
+
+running (0m10.0s), 24/25 VUs, 365 complete and 0 interrupted iterations
+default   [  22% ] 24/25 VUs  10.0s/45.0s
+
+running (0m11.0s), 25/25 VUs, 445 complete and 0 interrupted iterations
+default   [  24% ] 25/25 VUs  11.0s/45.0s
+
+running (0m12.0s), 25/25 VUs, 505 complete and 0 interrupted iterations
+default   [  27% ] 25/25 VUs  12.0s/45.0s
+
+running (0m13.0s), 25/25 VUs, 563 complete and 0 interrupted iterations
+default   [  29% ] 25/25 VUs  13.0s/45.0s
+
+running (0m14.0s), 25/25 VUs, 624 complete and 0 interrupted iterations
+default   [  31% ] 25/25 VUs  14.0s/45.0s
+
+running (0m15.0s), 25/25 VUs, 694 complete and 0 interrupted iterations
+default   [  33% ] 25/25 VUs  15.0s/45.0s
+
+running (0m16.0s), 25/25 VUs, 739 complete and 0 interrupted iterations
+default   [  36% ] 25/25 VUs  16.0s/45.0s
+
+running (0m17.0s), 25/25 VUs, 803 complete and 0 interrupted iterations
+default   [  38% ] 25/25 VUs  17.0s/45.0s
+
+running (0m18.0s), 25/25 VUs, 854 complete and 0 interrupted iterations
+default   [  40% ] 25/25 VUs  18.0s/45.0s
+
+running (0m19.0s), 25/25 VUs, 922 complete and 0 interrupted iterations
+default   [  42% ] 25/25 VUs  19.0s/45.0s
+
+running (0m20.0s), 25/25 VUs, 983 complete and 0 interrupted iterations
+default   [  44% ] 25/25 VUs  20.0s/45.0s
+
+running (0m21.0s), 25/25 VUs, 1039 complete and 0 interrupted iterations
+default   [  47% ] 25/25 VUs  21.0s/45.0s
+
+running (0m22.0s), 25/25 VUs, 1092 complete and 0 interrupted iterations
+default   [  49% ] 25/25 VUs  22.0s/45.0s
+
+running (0m23.0s), 25/25 VUs, 1158 complete and 0 interrupted iterations
+default   [  51% ] 25/25 VUs  23.0s/45.0s
+
+running (0m24.0s), 25/25 VUs, 1232 complete and 0 interrupted iterations
+default   [  53% ] 25/25 VUs  24.0s/45.0s
+
+running (0m25.0s), 25/25 VUs, 1286 complete and 0 interrupted iterations
+default   [  56% ] 25/25 VUs  25.0s/45.0s
+
+running (0m26.0s), 25/25 VUs, 1353 complete and 0 interrupted iterations
+default   [  58% ] 25/25 VUs  26.0s/45.0s
+
+running (0m27.0s), 25/25 VUs, 1432 complete and 0 interrupted iterations
+default   [  60% ] 25/25 VUs  27.0s/45.0s
+
+running (0m28.0s), 25/25 VUs, 1495 complete and 0 interrupted iterations
+default   [  62% ] 25/25 VUs  28.0s/45.0s
+
+running (0m29.0s), 25/25 VUs, 1547 complete and 0 interrupted iterations
+default   [  64% ] 25/25 VUs  29.0s/45.0s
+
+running (0m30.0s), 25/25 VUs, 1624 complete and 0 interrupted iterations
+default   [  67% ] 25/25 VUs  30.0s/45.0s
+
+running (0m31.0s), 25/25 VUs, 1680 complete and 0 interrupted iterations
+default   [  69% ] 25/25 VUs  31.0s/45.0s
+
+running (0m32.0s), 25/25 VUs, 1740 complete and 0 interrupted iterations
+default   [  71% ] 25/25 VUs  32.0s/45.0s
+
+running (0m33.0s), 25/25 VUs, 1792 complete and 0 interrupted iterations
+default   [  73% ] 25/25 VUs  33.0s/45.0s
+
+running (0m34.0s), 25/25 VUs, 1851 complete and 0 interrupted iterations
+default   [  76% ] 25/25 VUs  34.0s/45.0s
+
+running (0m35.0s), 25/25 VUs, 1917 complete and 0 interrupted iterations
+default   [  78% ] 25/25 VUs  35.0s/45.0s
+
+running (0m36.0s), 25/25 VUs, 1963 complete and 0 interrupted iterations
+default   [  80% ] 25/25 VUs  36.0s/45.0s
+
+running (0m37.0s), 25/25 VUs, 2014 complete and 0 interrupted iterations
+default   [  82% ] 25/25 VUs  37.0s/45.0s
+
+running (0m38.0s), 25/25 VUs, 2066 complete and 0 interrupted iterations
+default   [  84% ] 25/25 VUs  38.0s/45.0s
+
+running (0m39.0s), 25/25 VUs, 2137 complete and 0 interrupted iterations
+default   [  87% ] 25/25 VUs  39.0s/45.0s
+
+running (0m40.0s), 25/25 VUs, 2203 complete and 0 interrupted iterations
+default   [  89% ] 25/25 VUs  40.0s/45.0s
+
+running (0m41.0s), 23/25 VUs, 2272 complete and 0 interrupted iterations
+default   [  91% ] 23/25 VUs  41.0s/45.0s
+
+running (0m42.0s), 16/25 VUs, 2330 complete and 0 interrupted iterations
+default   [  93% ] 16/25 VUs  42.0s/45.0s
+
+running (0m43.0s), 11/25 VUs, 2369 complete and 0 interrupted iterations
+default   [  96% ] 11/25 VUs  43.0s/45.0s
+
+running (0m44.0s), 07/25 VUs, 2397 complete and 0 interrupted iterations
+default   [  98% ] 07/25 VUs  44.0s/45.0s
+
+running (0m45.0s), 02/25 VUs, 2412 complete and 0 interrupted iterations
+default   [ 100% ] 02/25 VUs  45.0s/45.0s
+
+
+  █ THRESHOLDS 
+
+    http_req_duration
+    ✓ 'p(95)<3000' p(95)=172.69ms
+
+    http_req_failed
+    ✓ 'rate<0.02' rate=0.04%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 12070  267.64039/s
+    checks_succeeded...: 99.96% 12066 out of 12070
+    checks_failed......: 0.03%  4 out of 12070
+
+    ✓ FE 200
+    ✓ Health 200
+    ✓ Compile 201
+    ✓ Has token
+    ✗ Sim 200
+      ↳  99% — ✓ 2410 / ✗ 4
+
+    HTTP
+    http_req_duration..............: avg=47.51ms  min=6.66ms   med=17.66ms  max=1.2s  p(90)=108.94ms p(95)=172.69ms p(99)=395.39ms
+      { expected_response:true }...: avg=47.52ms  min=6.66ms   med=17.67ms  max=1.2s  p(90)=108.96ms p(95)=172.7ms  p(99)=395.4ms 
+    http_req_failed................: 0.04%  4 out of 9656
+    http_reqs......................: 9656   214.112312/s
+
+    EXECUTION
+    iteration_duration.............: avg=391.25ms min=252.44ms med=337.73ms max=1.47s p(90)=589.69ms p(95)=675.01ms p(99)=932.78ms
+    iterations.....................: 2414   53.528078/s
+    vus............................: 2      min=2         max=25
+    vus_max........................: 25     min=25        max=25
+
+    NETWORK
+    data_received..................: 251 MB 5.6 MB/s
+    data_sent......................: 2.5 MB 56 kB/s
+
+
+
+
+running (0m45.1s), 00/25 VUs, 2414 complete and 0 interrupted iterations
+default ✓ [ 100% ] 00/25 VUs  45s
+
+
+# Stage 3 Server Verification (app-01 + app-02 active, compile cache + pre-gzip simulation cache ON)
+# app-01 archreactor-be HTTP status counts (2m window): 200=2442, 201=1184, 401=4 (0x 429, 0x 5xx)
+# app-02 archreactor-be HTTP status counts (2m window): 200=2400, 201=1230 (0x 429, 0x 5xx)
+# Note: 4x HTTP 401 on app-01 traced to sub-second clock boundary between app-02 token iat and app-01 PyJWT verification.
+# Prometheus 1m CPU utilization: app-01=26.27%, app-02=24.78%, lb-fe=9.73%, data-01=6.16%
+# Redis INFO stats: keyspace_hits=16184, keyspace_misses=8

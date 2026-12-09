@@ -1,0 +1,47 @@
+services:
+  tutor:
+    build:
+      context: ./TUTOR
+    container_name: archreactor-tutor
+    restart: unless-stopped
+
+  core:
+    build:
+      context: ./CORE
+      dockerfile: Dockerfile.server
+    container_name: archreactor-core
+    restart: unless-stopped
+
+  be:
+    build:
+      context: ./BE
+      dockerfile: Dockerfile.prod
+    container_name: archreactor-be
+    restart: unless-stopped
+    depends_on:
+      - tutor
+      - core
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      REDIS_CACHE_ENABLED: ${REDIS_CACHE_ENABLED:-true}
+      TUTOR_GRPC_TARGET: ${TUTOR_GRPC_TARGET:-tutor:50051}
+      CORE_GRPC_TARGET: ${CORE_GRPC_TARGET:-core:50051}
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  node-exporter:
+    image: prom/node-exporter:v1.8.2
+    container_name: archreactor-node-exporter
+    restart: unless-stopped
+    network_mode: host
+    pid: host
+    command:
+      - "--path.rootfs=/host"
+    volumes:
+      - "/:/host:ro,rslave"

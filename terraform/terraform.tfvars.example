@@ -1,0 +1,15 @@
+# 이 파일을 terraform.tfvars 로 복사한 뒤 실제 값을 입력하세요.
+# 주의: terraform.tfvars 는 .gitignore 에 의해 Git 커밋에서 제외됩니다.
+
+api_url    = "https://dku.kloud.zone/client/api"
+api_key    = "YOUR_SOLID_CLOUD_API_KEY"
+secret_key = "YOUR_SOLID_CLOUD_SECRET_KEY"
+network_id = "YOUR_SHARED_NETWORK_UUID"
+
+zone_name       = "DKU"
+template_name   = "Ubuntu_24.04"
+small_offering  = "Small"
+medium_offering = "Medium"
+app_count       = 2
+project_prefix  = "archreactor"
+ssh_public_key  = "ssh-ed25519 AAAA... user@host"

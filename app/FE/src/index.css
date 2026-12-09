@@ -1,0 +1,443 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+/* ======================================================== */
+/* ArchReactor IDE 테마 CSS 변수 & 계층화 팔레트              */
+/* ======================================================== */
+:root {
+  --ar-canvas-bg: #F8FAFC;
+  --ar-panel-bg: #FFFFFF;
+  --ar-header-bg: #FAFBFC;
+  --ar-border: #E5E7EB;
+  --ar-border-subtle: #F1F5F9;
+  --ar-text-primary: #1F2328;
+  --ar-text-muted: #656D76;
+
+  /* 모드 기본 색상 정의 */
+  --ar-mode-single: #005FB8;
+  --ar-mode-single-hover: #004C99;
+  --ar-mode-pipeline: #7C3AED;
+  --ar-mode-pipeline-hover: #6D28D9;
+  --ar-accent: var(--ar-mode-single);
+  --ar-accent-hover: var(--ar-mode-single-hover);
+}
+
+/* Single Mode (정밀/시퀀셜) Ambient 틴트 */
+html.mode-single {
+  --ar-canvas-bg: #F8FAFC;
+  --ar-accent: var(--ar-mode-single);
+  --ar-accent-hover: var(--ar-mode-single-hover);
+}
+
+/* Pipeline Mode (병렬/파이프라인) Ambient 틴트 (배경은 그레이 유지, 보라색 포인트 액센트) */
+html.mode-pipeline {
+  --ar-canvas-bg: #F8FAFC;
+  --ar-accent: var(--ar-mode-pipeline);
+  --ar-accent-hover: var(--ar-mode-pipeline-hover);
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--ar-canvas-bg);
+  color: var(--ar-text-primary);
+  transition: background-color 300ms cubic-bezier(0.4, 0, 0.2, 1), color 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ======================================================== */
+/* PLAY 상태 시 메인 배경 우하단 이동 밀키 파스텔 스카이 안개 */
+/* (Single 모드 & Light 모드: 뽀얗고 여리여리한 초극세사 파스텔 톤) */
+/* ======================================================== */
+@keyframes playPastelFogGlide {
+  0% {
+    background-position: 0 0, 0 0, 100% 100%;
+  }
+  100% {
+    background-position: 0 0, 0 0, 0% 0%;
+  }
+}
+
+html.mode-single main.is-playing-single-light {
+  background:
+    radial-gradient(ellipse 90% 70% at 20% 20%, rgba(224, 242, 254, 0.35) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(ellipse 80% 60% at 80% 80%, rgba(232, 244, 252, 0.3) 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(
+      135deg,
+      #ffffff 0%,
+      #f0f8ff 12.5%,
+      #e8f4fc 25%,
+      #e0f2fe 37.5%,
+      #ffffff 50%,
+      #f0f8ff 62.5%,
+      #e8f4fc 75%,
+      #e0f2fe 87.5%,
+      #ffffff 100%
+    );
+  background-size: 100% 100%, 100% 100%, 200% 200%;
+  animation: playPastelFogGlide 18s linear infinite;
+  transition: background 0.8s ease-in-out;
+}
+
+html.mode-pipeline main.is-playing-pipeline-light {
+  background:
+    radial-gradient(ellipse 90% 70% at 20% 20%, rgba(243, 232, 255, 0.32) 0%, rgba(255, 255, 255, 0) 70%),
+    radial-gradient(ellipse 80% 60% at 80% 80%, rgba(245, 243, 255, 0.28) 0%, rgba(255, 255, 255, 0) 70%),
+    linear-gradient(
+      135deg,
+      #ffffff 0%,
+      #faf7fd 12.5%,
+      #f5f0fa 25%,
+      #ede4f7 37.5%,
+      #ffffff 50%,
+      #faf7fd 62.5%,
+      #f5f0fa 75%,
+      #ede4f7 87.5%,
+      #ffffff 100%
+    );
+  background-size: 100% 100%, 100% 100%, 200% 200%;
+  animation: playPastelFogGlide 18s linear infinite;
+  transition: background 0.8s ease-in-out;
+}
+
+/* 패널 외곽 소프트 섀도우 통일 (밝은 캔버스 위에서 깔끔한 입체감 유지) */
+.shadow-sm {
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.08), 0 1px 2px -1px rgba(0, 0, 0, 0.04) !important;
+  transition: box-shadow 0.6s ease-in-out;
+}
+
+/* Single Light 재생(PLAY) 시 각 컴포넌트 그림자만 파스텔톤 하늘색으로 변환 (테두리는 기존 테두리 유지) */
+html.mode-single main.is-playing-single-light .rounded-lg.shadow-sm {
+  box-shadow: 0 4px 16px 0 rgba(56, 189, 248, 0.16), 0 1px 3px 0 rgba(14, 165, 233, 0.1) !important;
+}
+
+/* Pipeline Light 재생(PLAY) 시 각 컴포넌트 그림자 파스텔톤 연보라색으로 변환 */
+html.mode-pipeline main.is-playing-pipeline-light .rounded-lg.shadow-sm {
+  box-shadow: 0 4px 16px 0 rgba(192, 132, 252, 0.18), 0 1px 3px 0 rgba(168, 85, 247, 0.12) !important;
+}
+
+/* Monaco Editor 선택 라인 하이라이트 스타일 */
+/* 1. 코드 영역 배경색 */
+.monaco-selected-c-line {
+  background-color: #eff6ff !important; /* bg-blue-50 (기본/싱글사이클) */
+}
+html.mode-pipeline .monaco-selected-c-line {
+  background-color: #f5f3ff !important; /* bg-purple-50 (파이프라인) */
+}
+
+/* 2. 라인 넘버 뒤의 거터 전체 행을 채우고, 맨 왼쪽에 4px 액센트 바 배치 */
+.monaco-editor .margin-view-overlays > div:has(.monaco-selected-c-linenumber) {
+  background-color: #eff6ff !important;
+  box-shadow: inset 4px 0 0 0 #2563eb !important; /* 맨 왼쪽 4px 파란 바 */
+}
+html.mode-pipeline .monaco-editor .margin-view-overlays > div:has(.monaco-selected-c-linenumber) {
+  background-color: #f5f3ff !important;
+  box-shadow: inset 4px 0 0 0 #7c3aed !important; /* 맨 왼쪽 4px 보라색 바 */
+}
+
+/* 3. 라인 넘버 숫자 텍스트 선명하게 강조 */
+.monaco-editor .line-numbers.monaco-selected-c-linenumber {
+  color: #1d4ed8 !important; /* blue-700 진한 파란색 */
+  font-weight: 700 !important;
+}
+html.mode-pipeline .monaco-editor .line-numbers.monaco-selected-c-linenumber {
+  color: #6d28d9 !important; /* purple-700 진한 보라색 */
+  font-weight: 700 !important;
+}
+
+/* Monaco Editor 실행 중인 라인 하이라이트 스타일 (초록색 테마) */
+.monaco-executing-c-line {
+  background-color: #ecfdf5 !important; /* bg-emerald-50 */
+}
+
+.monaco-editor .margin-view-overlays > div:has(.monaco-executing-c-linenumber) {
+  background-color: #ecfdf5 !important;
+  box-shadow: inset 4px 0 0 0 #059669 !important; /* 맨 왼쪽 4px 에메랄드 바 */
+}
+
+.monaco-editor .line-numbers.monaco-executing-c-linenumber {
+  color: #047857 !important; /* emerald-700 */
+  font-weight: 700 !important;
+}
+
+/* 실행 중인 라인이면서 사용자가 선택한 라인일 때 (합쳐졌을 때) */
+.monaco-executing-selected-c-line {
+  background-color: #ecfeff !important; /* cyan-50 */
+}
+
+.monaco-editor .margin-view-overlays > div:has(.monaco-executing-selected-c-linenumber) {
+  background-color: #ecfeff !important;
+  box-shadow: inset 4px 0 0 0 #0891b2 !important; /* cyan-600 */
+}
+
+.monaco-editor .line-numbers.monaco-executing-selected-c-linenumber {
+  color: #0e7490 !important; /* cyan-700 */
+  font-weight: 700 !important;
+}
+
+.monaco-editor .margin {
+  background-color: #ffffff !important;
+}
+
+/* VS Code 스타일 얇은 스크롤바 */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 100, 100, 0.25);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 100, 100, 0.45);
+}
+
+/* Play/Pause/Reset/Trash 화면 중앙 팝업 & 블러 페이드아웃 애니메이션 (1.15초 프리미엄 트랜지션) */
+@keyframes playbackIndicatorAnim {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+    filter: blur(6px);
+  }
+  15% {
+    opacity: 0.98;
+    transform: scale(1.02);
+    filter: blur(0px);
+  }
+  25% {
+    opacity: 0.95;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+  65% {
+    opacity: 0.95;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.08);
+    filter: blur(10px);
+  }
+}
+
+.playback-indicator-overlay {
+  animation: playbackIndicatorAnim 1150ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* AI 어시스턴트 팝업이 버튼 바로 아래에서 부드럽게 스르륵 펼쳐지며 내려오는 애니메이션 */
+@keyframes aiPopupDropFromButton {
+  0% {
+    opacity: 0;
+    transform: translateY(-18px) scaleY(0.88) scaleX(0.94);
+    filter: blur(4px);
+  }
+  65% {
+    opacity: 0.98;
+    transform: translateY(2px) scale(1.005);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+.ai-popup-drop-anim {
+  transform-origin: top right;
+  animation: aiPopupDropFromButton 280ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 소스코드 업로드 팝업이 버튼 바로 아래에서 우하단으로 부드럽게 펼쳐지며 내려오는 애니메이션 */
+@keyframes uploadPopupDropFromButton {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px) scaleY(0.88) scaleX(0.94);
+    filter: blur(4px);
+  }
+  65% {
+    opacity: 0.98;
+    transform: translateY(2px) scale(1.005);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+.upload-popup-drop-anim {
+  transform-origin: top left;
+  animation: uploadPopupDropFromButton 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* ======================================================== */
+/* Monaco Editor ASM 직접 작성 모드 전용 하이라이트 스타일   */
+/* (선택 라인은 C 에디터의 싱글/파이프라인 포커싱 색상과 100% 통일) */
+/* ======================================================== */
+.asm-monaco-container .monaco-editor,
+.asm-monaco-container .monaco-editor .monaco-editor-background,
+.asm-monaco-container .monaco-editor .margin {
+  background-color: transparent !important;
+}
+
+/* 1. 라인 넘버 왼쪽 여백: 매핑 뷰의 4px 테두리 + 20px 화살표 + 14px 브래킷 = 38px 여백을 라인번호 왼쪽에 부여 */
+.asm-monaco-container .monaco-editor .glyph-margin {
+  width: 38px !important;
+  background-color: transparent !important;
+}
+
+/* ======================================================== */
+/* 1. 기본 상태 (Default / Unfocused Line Numbers)          */
+/* 모든 일반 라인넘버는 모드 불문 중립 회색(#8C959F, #858585) & 두께 400 */
+/* ======================================================== */
+.asm-monaco-container .monaco-editor .line-numbers {
+  left: 38px !important;
+  width: 32px !important;
+  box-sizing: border-box !important;
+  color: #8C959F !important;
+  font-family: 'D2Coding', Consolas, 'Fira Code', monospace !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 24px !important;
+  padding-right: 12px !important;
+  text-align: right !important;
+}
+
+/* 2. 에디터 본문 텍스트 폰트 및 행간 정확한 매칭 */
+.asm-monaco-container .monaco-editor .view-lines,
+.asm-monaco-container .monaco-editor .view-line {
+  font-family: 'D2Coding', Consolas, 'Fira Code', monospace !important;
+  font-size: 13px !important;
+  line-height: 24px !important;
+  letter-spacing: normal !important;
+}
+
+/* ======================================================== */
+/* 2. 포커싱(커서 활성 / 선택) 라인 넘버                   */
+/* 1) 싱글 모드: 파란색 볼드체 (#005FB8 / 다크 #79C0FF, 700)   */
+/* 2) 파이프라인 모드: 보라색 볼드체 (#6D28D9 / 다크 #C4B5FD, 700) */
+/* ======================================================== */
+
+/* [싱글 모드 - 포커싱/선택 라인넘버] */
+.asm-monaco-container.is-single-mode .monaco-editor.focused .line-numbers.active-line-number,
+.asm-monaco-container .monaco-editor .line-numbers.monaco-selected-asm-linenumber-single,
+.asm-monaco-container .monaco-editor .line-numbers.active-line-number.monaco-selected-asm-linenumber-single {
+  color: #005FB8 !important;
+  font-weight: 700 !important;
+}
+
+/* [파이프라인 모드 - 포커싱/선택 라인넘버] */
+.asm-monaco-container.is-pipeline-mode .monaco-editor.focused .line-numbers.active-line-number,
+.asm-monaco-container .monaco-editor .line-numbers.monaco-selected-asm-linenumber-pipeline,
+.asm-monaco-container .monaco-editor .line-numbers.active-line-number.monaco-selected-asm-linenumber-pipeline {
+  color: #6D28D9 !important;
+  font-weight: 700 !important;
+}
+
+/* ======================================================== */
+/* 3. 실행 중인 라인 넘버 (에메랄드 볼드체 #047857)           */
+/* ======================================================== */
+.asm-monaco-container .monaco-editor .line-numbers.monaco-executing-asm-linenumber,
+.asm-monaco-container .monaco-editor .line-numbers.active-line-number.monaco-executing-asm-linenumber,
+.asm-monaco-container .monaco-editor .line-numbers.monaco-executing-selected-asm-linenumber,
+.asm-monaco-container .monaco-editor .line-numbers.active-line-number.monaco-executing-selected-asm-linenumber {
+  color: #047857 !important;
+  font-weight: 700 !important;
+}
+
+/* ======================================================== */
+/* 4. 선택/실행 라인 배경 및 좌측 인디케이터 바              */
+/* ======================================================== */
+
+/* [싱글 모드 선택 라인] */
+.monaco-selected-asm-line-single {
+  background-color: #eff6ff !important;
+}
+.monaco-editor .margin-view-overlays > div:has(.monaco-selected-asm-linenumber-single) {
+  background-color: #eff6ff !important;
+  box-shadow: inset 4px 0 0 0 #005fb8 !important;
+}
+
+/* [파이프라인 모드 선택 라인] */
+.monaco-selected-asm-line-pipeline {
+  background-color: #f5f3ff !important;
+}
+.monaco-editor .margin-view-overlays > div:has(.monaco-selected-asm-linenumber-pipeline) {
+  background-color: #f5f3ff !important;
+  box-shadow: inset 4px 0 0 0 #7c3aed !important;
+}
+
+/* [실행 라인] */
+.monaco-executing-asm-line {
+  background-color: #ecfdf5 !important;
+}
+.monaco-editor .margin-view-overlays > div:has(.monaco-executing-asm-linenumber) {
+  background-color: #ecfdf5 !important;
+  box-shadow: inset 4px 0 0 0 #059669 !important;
+}
+
+/* [실행 중이면서 선택된 라인] */
+.monaco-executing-selected-asm-line-single {
+  background-color: #eff6ff !important;
+}
+.monaco-executing-selected-asm-line-pipeline {
+  background-color: #f5f3ff !important;
+}
+
+/* ======================================================== */
+/* 5. Opcode 하이라이트                                     */
+/* ======================================================== */
+
+/* 싱글모드 선택된 라인 Opcode: 파란색 볼드 */
+.monaco-selected-asm-opcode-single {
+  color: #005FB8 !important;
+  font-weight: 700 !important;
+}
+
+/* 파이프라인 모드 선택된 라인 Opcode: 보라색 볼드 */
+.monaco-selected-asm-opcode-pipeline {
+  color: #6D28D9 !important;
+  font-weight: 700 !important;
+}
+
+/* 실행 중인 라인 Opcode: 에메랄드 볼드 */
+.monaco-executing-asm-opcode {
+  color: #047857 !important;
+  font-weight: 700 !important;
+}
+
+/* ======================================================== */
+/* ArchReactor 브랜드 로고 인터랙티브 틸트 & 젤리 호버 효과 */
+/* ======================================================== */
+@keyframes logoWobble {
+  0% {
+    transform: scale(1) rotate(0deg);
+  }
+  22% {
+    transform: scale(1.1) rotate(-8deg);
+  }
+  48% {
+    transform: scale(1.1) rotate(6deg);
+  }
+  74% {
+    transform: scale(1.08) rotate(-3deg);
+  }
+  100% {
+    transform: scale(1.08) rotate(0deg);
+  }
+}
+
+.ar-logo-wobble {
+  transform-origin: center center;
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: transform;
+}
+
+.group:hover .ar-logo-wobble,
+.landing-brand:hover .ar-logo-wobble {
+  animation: logoWobble 0.46s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}

@@ -1,0 +1,7 @@
+[31mFAIL[0m - /tmp/policy-test/bad.tf - main - cloudstack_instance.bad_vm must configure user_data for cloud-init SSH hardening
+[31mFAIL[0m - /tmp/policy-test/bad.tf - main - cloudstack_instance.bad_vm must set expunge = true
+[31mFAIL[0m - /tmp/policy-test/bad.tf - main - variable.api_key must not define a hardcoded default value
+[31mFAIL[0m - /tmp/policy-test/bad.tf - main - variable.api_key must set sensitive = true
+[31mFAIL[0m - /tmp/policy-test/bad.tf - main - variable.medium_offering default 'Large' exceeds allowed offerings (Small, Medium)
+
+[31m5 tests, 0 passed, 0 warnings, 5 failures, 0 exceptions[0m

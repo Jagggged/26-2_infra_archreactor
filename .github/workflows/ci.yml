@@ -1,0 +1,196 @@
+name: ArchReactor Monorepo CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  infra-sec:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.10.5"
+          terraform_wrapper: false
+
+      - name: Shell script syntax check
+        run: bash -n scripts/*.sh
+
+      - name: Terraform fmt & validate
+        working-directory: terraform
+        run: |
+          terraform fmt -check
+          terraform init -backend=false
+          terraform validate
+
+      - name: Policy as Code (Conftest OPA)
+        run: |
+          curl -fsSL https://github.com/open-policy-agent/conftest/releases/download/v0.71.1/conftest_0.71.1_Linux_x86_64.tar.gz \
+            | tar -xz -C /usr/local/bin conftest
+          conftest test --parser hcl2 -p terraform/policy terraform/*.tf
+
+      - name: Secret scan (Gitleaks git & dir)
+        run: |
+          curl -fsSL https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz \
+            | tar -xz -C /usr/local/bin gitleaks
+          gitleaks git . --verbose --no-banner
+          gitleaks dir . --no-banner
+
+      - name: Trivy config scan (Terraform & Dockerfiles)
+        run: |
+          docker run --rm -v "${{ github.workspace }}:/work" -w /work aquasec/trivy:0.76.2 config --exit-code 1 terraform
+          docker run --rm -v "${{ github.workspace }}:/work" -w /work aquasec/trivy:0.76.2 config --exit-code 1 app/BE/Dockerfile.prod
+          docker run --rm -v "${{ github.workspace }}:/work" -w /work aquasec/trivy:0.76.2 config --exit-code 1 app/CORE/Dockerfile.server
+          docker run --rm -v "${{ github.workspace }}:/work" -w /work aquasec/trivy:0.76.2 config --exit-code 1 app/TUTOR/Dockerfile
+
+  fe-ci:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: app/FE
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: app/FE/package-lock.json
+
+      - run: npm ci
+      - run: npm test
+      - name: Build static bundle (relative /api proxy)
+        env:
+          VITE_API_URL: ""
+        run: npm run build
+
+  be-ci:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: app/BE
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: test-password
+          POSTGRES_DB: archreactor_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      TEST_DATABASE_URL: postgresql://postgres:test-password@localhost:5432/archreactor_test
+      DEBUG: "false"
+      CORE_SOURCE: ${{ github.workspace }}/app/CORE
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: app/BE/requirements*.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Install RISC-V compiler
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends gcc-riscv64-unknown-elf
+
+      - name: Run tests
+        run: pytest -q
+
+      - name: Build production Docker image
+        run: docker build -f Dockerfile.prod -t archreactor-be:infra .
+
+  core-ci:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: app/CORE
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: app/CORE/requirements*.txt
+
+      - name: Install test dependencies
+        run: python -m pip install -r requirements-ci.txt
+
+      - name: Verify gRPC wire compatibility
+        run: python scripts/check-contract.py
+
+      - name: Run tests
+        run: pytest -q
+
+      - name: Build CORE gRPC server image
+        run: docker build -f Dockerfile.server --build-arg CORE_VERSION=infra -t archreactor-core:infra .
+
+      - name: Smoke test gRPC server
+        run: |
+          docker run -d --read-only --cap-drop ALL --name core-smoke -p 127.0.0.1:50051:50051 archreactor-core:infra
+          timeout 45 sh -c 'until docker exec core-smoke python -m service.healthcheck; do sleep 1; done'
+          python scripts/smoke.py 127.0.0.1:50051
+          docker rm -f core-smoke
+
+  tutor-ci:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: app/TUTOR
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: app/TUTOR/requirements*.txt
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Verify gRPC contract
+        run: python scripts/check-contract.py
+
+      - name: Run tests
+        run: pytest -q
+
+      - name: Build TUTOR gRPC image
+        run: docker build -t archreactor-tutor:infra .

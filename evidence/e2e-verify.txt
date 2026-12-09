@@ -1,0 +1,10 @@
+# Full E2E & HTTPS LB Verification (2026-12-09 18:03:22 KST)
+
+1. Health: HTTP 200 (69.3ms) -> {"status":"ok","app":"ArchReactor","database":"ok","redis":"ok"}
+2. Auth: signup=HTTP 201, login=HTTP 200, me=HTTP 200 (user_id=e2e_1796807002)
+3. Files CRUD: create=HTTP 201, delete=HTTP 204
+4. Compile Cache: miss=HTTP 201 (1091.1ms) -> hit=HTTP 201 (49.5ms)
+5. Simulation + Tutor + Pre-gzip Cache: miss=HTTP 200 (961.2ms, raw=63697B) -> hit=HTTP 200 (64.6ms, gzip=45067B, raw_json=527674B, status=COMPLETED, tutor=True)
+6. Shared Redis Artifact: HTTP 200 (ELF size=6032 bytes)
+7. Round-Robin 6x GET /api/v1/health completed (all HTTP 200)
+   LB distribution delta (initial 1 + 6 probe = 7 expected, excluding container startup): app-01=+3, app-02=+4

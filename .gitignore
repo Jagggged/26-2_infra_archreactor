@@ -1,0 +1,39 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!terraform.tfvars.example
+*.tfplan*
+crash.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Secrets & Keys
+.env
+**/.env
+.env.*
+!**/.env.example
+!*.example
+*.pem
+*.key
+*.crt
+kubeconfig*
+
+# Dynamically rendered runtime configs (generated from terraform output)
+config/lb/nginx.conf
+config/monitoring/prometheus.yml
+config/monitoring/docker-compose.yml
+
+# OS & Dependencies / Build Artifacts
+.DS_Store
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+dist/
+test-results/
+results/

@@ -1,0 +1,205 @@
+
+         /\      Grafana   /‾‾/  
+    /\  /  \     |\  __   /  /   
+   /  \/    \    | |/ /  /   ‾‾\ 
+  /          \   |   (  |  (‾)  |
+ / __________ \  |_|\_\  \_____/ 
+
+
+     execution: local
+        script: /Users/gyunj/GitJG/ArchReactor/26-2_infra_archreactor/tests/k6-load.js
+        output: -
+
+     scenarios: (100.00%) 1 scenario, 25 max VUs, 1m15s max duration (incl. graceful stop):
+              * default: Up to 25 looping VUs for 45s over 3 stages (gracefulRampDown: 30s, gracefulStop: 30s)
+
+
+running (0m01.0s), 03/25 VUs, 0 complete and 0 interrupted iterations
+default   [   2% ] 03/25 VUs  01.0s/45.0s
+
+running (0m02.0s), 05/25 VUs, 2 complete and 0 interrupted iterations
+default   [   4% ] 05/25 VUs  02.0s/45.0s
+
+running (0m03.0s), 08/25 VUs, 6 complete and 0 interrupted iterations
+default   [   7% ] 08/25 VUs  03.0s/45.0s
+
+running (0m04.0s), 10/25 VUs, 17 complete and 0 interrupted iterations
+default   [   9% ] 10/25 VUs  04.0s/45.0s
+
+running (0m05.0s), 12/25 VUs, 37 complete and 0 interrupted iterations
+default   [  11% ] 12/25 VUs  05.0s/45.0s
+
+running (0m06.0s), 15/25 VUs, 56 complete and 0 interrupted iterations
+default   [  13% ] 15/25 VUs  06.0s/45.0s
+
+running (0m07.0s), 17/25 VUs, 93 complete and 0 interrupted iterations
+default   [  16% ] 17/25 VUs  07.0s/45.0s
+
+running (0m08.0s), 20/25 VUs, 127 complete and 0 interrupted iterations
+default   [  18% ] 20/25 VUs  08.0s/45.0s
+
+running (0m09.0s), 22/25 VUs, 169 complete and 0 interrupted iterations
+default   [  20% ] 22/25 VUs  09.0s/45.0s
+
+running (0m10.0s), 24/25 VUs, 221 complete and 0 interrupted iterations
+default   [  22% ] 24/25 VUs  10.0s/45.0s
+
+running (0m11.0s), 25/25 VUs, 296 complete and 0 interrupted iterations
+default   [  24% ] 25/25 VUs  11.0s/45.0s
+
+running (0m12.0s), 25/25 VUs, 351 complete and 0 interrupted iterations
+default   [  27% ] 25/25 VUs  12.0s/45.0s
+
+running (0m13.0s), 25/25 VUs, 422 complete and 0 interrupted iterations
+default   [  29% ] 25/25 VUs  13.0s/45.0s
+
+running (0m14.0s), 25/25 VUs, 480 complete and 0 interrupted iterations
+default   [  31% ] 25/25 VUs  14.0s/45.0s
+
+running (0m15.0s), 25/25 VUs, 532 complete and 0 interrupted iterations
+default   [  33% ] 25/25 VUs  15.0s/45.0s
+
+running (0m16.0s), 25/25 VUs, 594 complete and 0 interrupted iterations
+default   [  36% ] 25/25 VUs  16.0s/45.0s
+
+running (0m17.0s), 25/25 VUs, 659 complete and 0 interrupted iterations
+default   [  38% ] 25/25 VUs  17.0s/45.0s
+
+running (0m18.0s), 25/25 VUs, 718 complete and 0 interrupted iterations
+default   [  40% ] 25/25 VUs  18.0s/45.0s
+
+running (0m19.0s), 25/25 VUs, 775 complete and 0 interrupted iterations
+default   [  42% ] 25/25 VUs  19.0s/45.0s
+
+running (0m20.0s), 25/25 VUs, 840 complete and 0 interrupted iterations
+default   [  44% ] 25/25 VUs  20.0s/45.0s
+
+running (0m21.0s), 25/25 VUs, 891 complete and 0 interrupted iterations
+default   [  47% ] 25/25 VUs  21.0s/45.0s
+
+running (0m22.0s), 25/25 VUs, 954 complete and 0 interrupted iterations
+default   [  49% ] 25/25 VUs  22.0s/45.0s
+
+running (0m23.0s), 25/25 VUs, 1021 complete and 0 interrupted iterations
+default   [  51% ] 25/25 VUs  23.0s/45.0s
+
+running (0m24.0s), 25/25 VUs, 1083 complete and 0 interrupted iterations
+default   [  53% ] 25/25 VUs  24.0s/45.0s
+
+running (0m25.0s), 25/25 VUs, 1141 complete and 0 interrupted iterations
+default   [  56% ] 25/25 VUs  25.0s/45.0s
+
+running (0m26.0s), 25/25 VUs, 1198 complete and 0 interrupted iterations
+default   [  58% ] 25/25 VUs  26.0s/45.0s
+
+running (0m27.0s), 25/25 VUs, 1249 complete and 0 interrupted iterations
+default   [  60% ] 25/25 VUs  27.0s/45.0s
+
+running (0m28.0s), 25/25 VUs, 1306 complete and 0 interrupted iterations
+default   [  62% ] 25/25 VUs  28.0s/45.0s
+
+running (0m29.0s), 25/25 VUs, 1368 complete and 0 interrupted iterations
+default   [  64% ] 25/25 VUs  29.0s/45.0s
+
+running (0m30.0s), 25/25 VUs, 1420 complete and 0 interrupted iterations
+default   [  67% ] 25/25 VUs  30.0s/45.0s
+
+running (0m31.0s), 25/25 VUs, 1473 complete and 0 interrupted iterations
+default   [  69% ] 25/25 VUs  31.0s/45.0s
+
+running (0m32.0s), 25/25 VUs, 1519 complete and 0 interrupted iterations
+default   [  71% ] 25/25 VUs  32.0s/45.0s
+
+running (0m33.0s), 25/25 VUs, 1565 complete and 0 interrupted iterations
+default   [  73% ] 25/25 VUs  33.0s/45.0s
+
+running (0m34.0s), 25/25 VUs, 1621 complete and 0 interrupted iterations
+default   [  76% ] 25/25 VUs  34.0s/45.0s
+
+running (0m35.0s), 25/25 VUs, 1670 complete and 0 interrupted iterations
+default   [  78% ] 25/25 VUs  35.0s/45.0s
+
+running (0m36.0s), 25/25 VUs, 1727 complete and 0 interrupted iterations
+default   [  80% ] 25/25 VUs  36.0s/45.0s
+
+running (0m37.0s), 25/25 VUs, 1767 complete and 0 interrupted iterations
+default   [  82% ] 25/25 VUs  37.0s/45.0s
+
+running (0m38.0s), 25/25 VUs, 1822 complete and 0 interrupted iterations
+default   [  84% ] 25/25 VUs  38.0s/45.0s
+
+running (0m39.0s), 25/25 VUs, 1890 complete and 0 interrupted iterations
+default   [  87% ] 25/25 VUs  39.0s/45.0s
+
+running (0m40.0s), 25/25 VUs, 1942 complete and 0 interrupted iterations
+default   [  89% ] 25/25 VUs  40.0s/45.0s
+
+running (0m41.0s), 24/25 VUs, 2011 complete and 0 interrupted iterations
+default   [  91% ] 24/25 VUs  41.0s/45.0s
+
+running (0m42.0s), 18/25 VUs, 2048 complete and 0 interrupted iterations
+default   [  93% ] 18/25 VUs  42.0s/45.0s
+
+running (0m43.0s), 14/25 VUs, 2075 complete and 0 interrupted iterations
+default   [  96% ] 14/25 VUs  43.0s/45.0s
+
+running (0m44.0s), 10/25 VUs, 2089 complete and 0 interrupted iterations
+default   [  98% ] 10/25 VUs  44.0s/45.0s
+
+running (0m45.0s), 05/25 VUs, 2099 complete and 0 interrupted iterations
+default   [ 100% ] 05/25 VUs  45.0s/45.0s
+
+running (0m46.0s), 02/25 VUs, 2102 complete and 0 interrupted iterations
+default ↓ [ 100% ] 05/25 VUs  45s
+
+
+  █ THRESHOLDS 
+
+    http_req_duration
+    ✓ 'p(95)<3000' p(95)=165.56ms
+
+    http_req_failed
+    ✗ 'rate<0.02' rate=23.62%
+
+
+  █ TOTAL RESULTS 
+
+    checks_total.......: 10520  228.63411/s
+    checks_succeeded...: 81.10% 8532 out of 10520
+    checks_failed......: 18.89% 1988 out of 10520
+
+    ✓ FE 200
+    ✓ Health 200
+    ✓ Compile 201
+    ✓ Has token
+    ✗ Sim 200
+      ↳  5% — ✓ 116 / ✗ 1988
+
+    HTTP
+    http_req_duration..............: avg=63.46ms  min=6.51ms   med=19.89ms  max=3.76s p(90)=42.3ms   p(95)=165.56ms p(99)=1.94s
+      { expected_response:true }...: avg=69.36ms  min=6.51ms   med=17.88ms  max=3.76s p(90)=36.29ms  p(95)=187.66ms p(99)=2.04s
+    http_req_failed................: 23.62% 1988 out of 8416
+    http_reqs......................: 8416   182.907288/s
+
+    EXECUTION
+    iteration_duration.............: avg=455.27ms min=253.05ms med=288.62ms max=4.04s p(90)=642.26ms p(95)=2.01s    p(99)=2.82s
+    iterations.....................: 2104   45.726822/s
+    vus............................: 2      min=2            max=25
+    vus_max........................: 25     min=25           max=25
+
+    NETWORK
+    data_received..................: 44 MB  966 kB/s
+    data_sent......................: 2.2 MB 48 kB/s
+
+
+
+
+running (0m46.0s), 00/25 VUs, 2104 complete and 0 interrupted iterations
+default ✓ [ 100% ] 00/25 VUs  45s
+time="2026-12-09T18:35:33+09:00" level=error msg="thresholds on metrics 'http_req_failed' have been crossed"
+
+
+# Stage 2 Server Verification (app-01 + app-02 active, compile cache ON, simulation cache temporarily disabled)
+# app-01 archreactor-be HTTP status counts (2m window): 200=1128, 201=1029, 401=3, 429=1007
+# app-02 archreactor-be HTTP status counts (2m window): 200=1113, 201=1075, 429=978
+# Prometheus 1m CPU utilization right after Stage 2: app-01=81.29%, app-02=84.40%, lb-fe=9.96%, data-01=5.79%

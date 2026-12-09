@@ -1,0 +1,40 @@
+# S4-1 Data Tier Firewall & Network Isolation Verification (2026-12-09T09:41:08Z)
+## 1. External VPN Client (Local Mac) Blocked Port Probes
+$ nc -vz -w 3 <DATA_IP> 5432
+nc: connectx to <DATA_IP> port 5432 (tcp) failed: Operation timed out
+exit=1 (blocked/timeout as expected)
+$ nc -vz -w 3 <DATA_IP> 6379
+nc: connectx to <DATA_IP> port 6379 (tcp) failed: Operation timed out
+exit=1 (blocked/timeout as expected)
+$ nc -vz -w 3 <DATA_IP> 9100
+nc: connectx to <DATA_IP> port 9100 (tcp) failed: Operation timed out
+exit=1 (blocked/timeout as expected)
+
+## 2. App Tier -> Data Tier Path Health via HTTPS LB
+$ curl -kfsS https://<LB_IP>/api/v1/health
+{"status":"ok","app":"ArchReactor","database":"ok","redis":"ok"}
+
+## 3. data-01 UFW & DOCKER-USER Packet Inspection
+Status: active
+Logging: on (low)
+Default: deny (incoming), allow (outgoing), deny (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                  
+5432/tcp                   ALLOW IN    <APP01_IP>                
+5432/tcp                   ALLOW IN    <APP02_IP>                
+6379/tcp                   ALLOW IN    <APP01_IP>                
+6379/tcp                   ALLOW IN    <APP02_IP>                
+9100/tcp                   ALLOW IN    <LB_IP>                   
+22/tcp (v6)                ALLOW IN    Anywhere (v6)             
+
+---
+Chain DOCKER-USER (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+70615 7866K RETURN     0    --  ens3   *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+   80  4800 RETURN     6    --  ens3   *       <APP01_IP>           0.0.0.0/0            multiport dports 5432,6379
+   34  2040 RETURN     6    --  ens3   *       <APP02_IP>           0.0.0.0/0            multiport dports 5432,6379
+   22  1376 DROP       6    --  ens3   *       0.0.0.0/0            0.0.0.0/0            multiport dports 5432,6379
+50509  312M RETURN     0    --  *      *       0.0.0.0/0            0.0.0.0/0           

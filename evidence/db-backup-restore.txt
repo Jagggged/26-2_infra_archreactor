@@ -1,0 +1,10 @@
+# S4-3 PostgreSQL Backup & Restore Drill (2026-12-09T09:45:43Z)
+[1] Pre-drill users count = 1
+[2] Inserted backup_sentinel -> sentinel_count=1, total_users=2
+[3] pg_dump completed via scripts/backup-db.sh in 0.525s
+    backup_file=archreactor_pg_20261209_184545.sql size_bytes=13421
+[4] Simulated accidental DELETE -> sentinel_count=0, total_users=1
+[5] Restored from archreactor_pg_20261209_184545.sql via psql in RTO=0.836s
+    Post-restore sentinel_count=1, total_users=2 (RPO=0 relative to backup snapshot)
+[6] Cleanup sentinel row -> users count restored to baseline (1)
+[7] Post-restore LB HTTPS health: {"status":"ok","app":"ArchReactor","database":"ok","redis":"ok"}

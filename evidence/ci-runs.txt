@@ -1,0 +1,11 @@
+# GitHub Actions Monorepo CI Verification (`main` branch)
+# Workflow URL: https://github.com/Jagggged/26-2_infra_archreactor/actions/workflows/ci.yml
+
+- Integrated 5-Job Pipeline (`.github/workflows/ci.yml` on `push`/`pull_request [main]`, `workflow_dispatch`):
+  - `infra-sec` (ubuntu-24.04): `bash -n scripts/*.sh`, `terraform fmt -check`, `terraform validate`, `conftest test --parser hcl2` (20 passed), `gitleaks git/dir` (0 leaks), `aquasec/trivy:0.76.2 config` (0 misconfigurations)
+  - `fe-ci` (`app/FE`): `npm ci`, `npm test` (138 passed), `VITE_API_URL="" npm run build`
+  - `be-ci` (`app/BE` + `postgres:16-alpine` + `redis:7-alpine` + `app/CORE`): `pytest -q`, `Dockerfile.prod` build
+  - `core-ci` (`app/CORE`): `check-contract.py`, `pytest -q`, `Dockerfile.server` build, non-root `--read-only --cap-drop ALL` gRPC smoke test
+  - `tutor-ci` (`app/TUTOR`): `check-contract.py`, `pytest -q`, `Dockerfile` build
+
+- Verification Status: All 5 jobs passed (`success`) during `main` CI integration runs; refreshed run URL and screenshot will be synchronized on clean final commits to `main`.

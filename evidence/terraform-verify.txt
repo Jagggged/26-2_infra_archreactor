@@ -1,0 +1,19 @@
+=== terraform fmt -check ===
+fmt OK
+=== terraform validate ===
+[32m[1mSuccess![0m The configuration is valid.
+[0m
+=== terraform state list ===
+data.cloudstack_service_offering.medium
+data.cloudstack_service_offering.small
+data.cloudstack_template.ubuntu
+data.cloudstack_zone.default
+cloudstack_instance.app[0]
+cloudstack_instance.app[1]
+cloudstack_instance.data
+cloudstack_instance.lb_fe
+=== destroy -> apply timing (measured) ===
+destroy_elapsed=2m31s (4 instances expunged)
+apply_elapsed=1m07s (4 instances created)
+cloud_init_status=done (docker + 01-hardening.conf active on all 4 VMs)
+assigned_ips: lb_fe=<LB_IP>, app01=<APP01_IP>, app02=<APP02_IP>, data=<DATA_IP> (10.0.10.x Solid Cloud private IPs masked)
